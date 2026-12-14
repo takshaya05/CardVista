@@ -25,7 +25,7 @@ function Header() {
           <img src="/CardVista.png" alt="CardVista" />
           <div className="brand-text">
             <span className="brand-title">CARDVISTA</span>
-            <span className="brand-tagline">Scan.View.Connect</span>
+            <span className="brand-tagline">Scan, View, Connect</span>
           </div>
         </button>
 

@@ -6,7 +6,7 @@ function Footer() {
       <div className="footer-container">
         <div>
           <div className="footer-title">CARDVISTA</div>
-          <div className="footer-tagline">Scan. View. Connect.</div>
+          <div className="footer-tagline">Scan, View, Connect</div>
         </div>
 
         <div className="footer-copyright">
@@ -14,7 +14,6 @@ function Footer() {
         </div>
 
         <div className="footer-contact">
-          <span>Contact Us</span>
           <a href="mailto:cardvista@mail.com">
             <Mail size={14} /> cardvista@mail.com
           </a>

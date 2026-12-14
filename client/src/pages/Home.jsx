@@ -1,8 +1,21 @@
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Upload,
+  CreditCard,
+  ScanLine,
+  Box
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 function Home() {
   const navigate = useNavigate();
+
+  const features = [
+    { icon: Upload, title: "Upload Card" },
+    { icon: CreditCard, title: "View Cards" },
+    { icon: ScanLine, title: "Scan Card" },
+    { icon: Box, title: "AR Simulation" }
+  ];
 
   return (
     <section className="home section">
@@ -12,28 +25,72 @@ function Home() {
       <div className="home-container">
         <div className="home-content">
           <h1>CARDVISTA</h1>
-          <h2>SCAN.VIEW.CONNECT</h2>
+
+          <h2>SCAN, VIEW, CONNECT</h2>
 
           <p className="home-description">
-            Create, manage, scan, and experience digital visiting cards with
-            interactive 3D and AR-style visualization.
+            Transform the way you exchange information. Create, manage,
+            scan, and experience digital visiting cards with interactive
+            3D and immersive AR-style visualization.
           </p>
 
-          <button
-            className="primary-button"
-            onClick={() => navigate("/dashboard")}
-          >
-            Explore <ArrowRight size={18} />
-          </button>
+          <div className="home-features">
+            {features.map((feature, index) => {
+              const Icon = feature.icon;
+
+              return (
+                <div className="home-feature-item" key={index}>
+                  <div className="home-feature-icon">
+                    <Icon size={19} />
+                  </div>
+                  <span>{feature.title}</span>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="home-actions">
+            <button
+              className="primary-button"
+              onClick={() => navigate("/dashboard")}
+            >
+              Start <ArrowRight size={18} />
+            </button>
+
+            <button
+              className="secondary-button"
+              onClick={() => navigate("/about")}
+            >
+              Explore <ArrowRight size={18} />
+            </button>
+          </div>
         </div>
 
-        <div className="home-logo-container">
-          <div className="logo-ring ring-one" />
-          <div className="logo-ring ring-two" />
+        <div className="home-visual">
+          <div className="visual-orbit orbit-one" />
+          <div className="visual-orbit orbit-two" />
+          <div className="visual-orbit orbit-three" />
 
-          <div className="home-logo-card">
-            <div className="logo-card-glow" />
-            <img src="/CardVista.png" alt="CardVista" className="hero-logo" />
+          <div className="visual-glow" />
+
+          <div className="home-logo-container">
+            <div className="home-logo-card">
+              <img
+                src="/CardVista.png"
+                alt="CardVista"
+                className="hero-logo"
+              />
+            </div>
+          </div>
+
+          <div className="floating-tag tag-top">
+            <CreditCard size={15} />
+            <span>Digital Identity</span>
+          </div>
+
+          <div className="floating-tag tag-bottom">
+            <ScanLine size={15} />
+            <span>Scan & Connect</span>
           </div>
         </div>
       </div>

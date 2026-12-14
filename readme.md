@@ -2,7 +2,7 @@
 
 ## Tagline
 
-Scan. View. Connect.
+Scan, View, Connect !!
 
 ## Overview
 

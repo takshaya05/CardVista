@@ -1,6 +1,9 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import FloatingIcons from "./components/FloatingIcons";
+
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Dashboard from "./pages/Dashboard";
@@ -13,6 +16,8 @@ function App() {
   return (
     <BrowserRouter>
       <div className="app">
+        <FloatingIcons />
+
         <Header />
 
         <main className="main-content">
