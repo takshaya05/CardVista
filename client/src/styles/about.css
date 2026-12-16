@@ -1,5 +1,5 @@
 .about {
-  padding: 95px 0;
+  padding: 35px 0 65px;
   background: linear-gradient(
     180deg,
     transparent,
@@ -9,7 +9,7 @@
 }
 
 .section-heading {
-  margin: 0 auto 55px;
+  margin: 0 auto 35px;
   text-align: center;
 }
 
@@ -36,8 +36,26 @@
   gap: 20px;
 }
 
+.top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  align-items: stretch;
+  gap: 20px;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
 .about-panel {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
   padding: 25px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -91,12 +109,12 @@
   max-width: 900px;
   color: var(--text-secondary);
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
 .tech-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -156,18 +174,6 @@
   color: var(--text-secondary);
   font-size: 11px;
   line-height: 1.5;
-}
-
-.bottom-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 20px;
-}
-
-.features-panel,
-.instructions-panel {
-  min-width: 0;
 }
 
 .features-grid {
@@ -280,26 +286,27 @@
 }
 
 @media (max-width: 1050px) {
-  .tech-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .about-panel {
     padding: 21px;
   }
 
+  .top-grid,
   .bottom-grid {
     gap: 16px;
+  }
+
+  .tech-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 700px) {
   .about {
-    padding: 70px 0;
+    padding: 30px 0 45px;
   }
 
   .section-heading {
-    margin-bottom: 38px;
+    margin-bottom: 25px;
   }
 
   .main-about-heading {
@@ -311,13 +318,14 @@
     gap: 17px;
   }
 
+  .top-grid,
   .bottom-grid {
     grid-template-columns: 1fr;
     gap: 17px;
   }
 
   .tech-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .about-panel {
@@ -326,6 +334,7 @@
 }
 
 @media (max-width: 420px) {
+  .tech-grid,
   .features-grid {
     grid-template-columns: 1fr;
   }

@@ -15,8 +15,14 @@ import {
 function Dashboard() {
   const navigate = useNavigate();
 
-  const [name, setName] = useState("Your Name");
-  const [editedName, setEditedName] = useState("Your Name");
+  const [name, setName] = useState(
+    () => sessionStorage.getItem("cardvistaName") || "Your Name"
+  );
+
+  const [editedName, setEditedName] = useState(
+    () => sessionStorage.getItem("cardvistaName") || "Your Name"
+  );
+
   const [isEditing, setIsEditing] = useState(false);
 
   const sections = [
@@ -58,7 +64,10 @@ function Dashboard() {
     e.preventDefault();
 
     if (editedName.trim()) {
-      setName(editedName.trim());
+      const updatedName = editedName.trim();
+
+      setName(updatedName);
+      sessionStorage.setItem("cardvistaName", updatedName);
       setIsEditing(false);
     }
   };

@@ -358,58 +358,120 @@ function Viewsection() {
 
   if (loading)
     return (
-      <section className="dashboard-section section">
-        <div className="section-container">
-          <div className="page-top">
+      <section className="view-section">
+        <div className="view-container">
+          <div className="view-topbar">
             <button
-              className="back-button"
+              type="button"
+              className="view-back-button"
               onClick={() => navigate("/dashboard")}
             >
-              <FaArrowLeft /> Dashboard
+              <FaArrowLeft />
+              <span>Dashboard</span>
             </button>
+            <div className="view-status">
+              <span className="view-status-dot" />
+              CARDVISTA STUDIO
+            </div>
           </div>
-          <div className="page-heading">
-            <span className="section-label">DIGITAL CARDS</span>
-            <h1>View Your Cards</h1>
-            <p>View, edit, and manage your digital visiting cards.</p>
+
+          <div className="view-heading">
+            <div className="view-eyebrow">
+              <FaIdCard />
+              DIGITAL CARDS
+            </div>
+            <h1>Your Digital <span>Cards.</span></h1>
+            <p>View, edit, share and manage your professional digital identity.</p>
           </div>
-          <div className="cards-loading">Loading your digital cards...</div>
+
+          <div className="cards-loading">
+            <span className="loading-spinner" />
+            <strong>Loading your digital cards</strong>
+            <span>Please wait while we fetch your cards.</span>
+          </div>
         </div>
       </section>
     );
 
   return (
-    <section className="dashboard-section section">
-      <div className="section-container">
-        <div className="page-top">
+    <section className="view-section">
+      <div className="view-container">
+        <div className="view-topbar">
           <button
-            className="back-button"
+            type="button"
+            className="view-back-button"
             onClick={() => navigate("/dashboard")}
             disabled={!!activeAction}
           >
-            <FaArrowLeft /> Dashboard
+            <FaArrowLeft />
+            <span>Dashboard</span>
+          </button>
+          <div className="view-status">
+            <span className="view-status-dot" />
+            CARDVISTA STUDIO
+          </div>
+        </div>
+
+        <div className="view-heading-row">
+          <div className="view-heading">
+            <div className="view-eyebrow">
+              <FaIdCard />
+              DIGITAL CARDS
+            </div>
+            <h1>Your Digital <span>Cards.</span></h1>
+            <p>View, edit, generate QR codes, and manage your professional digital identity.</p>
+          </div>
+          <button
+            type="button"
+            className="view-create-button"
+            onClick={() => navigate("/dashboard/upload")}
+            disabled={!!activeAction}
+          >
+            <FaIdCard />
+            Create New Card
           </button>
         </div>
 
-        <div className="page-heading">
-          <span className="section-label">DIGITAL CARDS</span>
-          <h1>View Your Cards</h1>
-          <p>View, edit, generate QR codes, and manage your digital visiting cards.</p>
+        <div className="view-overview">
+          <div className="view-overview-icon">
+            <FaIdCard />
+          </div>
+          <div>
+            <span>YOUR COLLECTION</span>
+            <strong>{cards.length} {cards.length === 1 ? "Digital Card" : "Digital Cards"}</strong>
+          </div>
+          <div className="view-overview-note">
+            <span className="view-status-dot" />
+            {cards.length ? "Your cards are ready to manage" : "No cards created yet"}
+          </div>
         </div>
 
-        {error && <div className="form-error">{error}</div>}
-        {success && <div className="form-success">{success}</div>}
+        {error && (
+          <div className="view-alert view-error-alert" role="alert">
+            <FaTimes />
+            <span>{error}</span>
+          </div>
+        )}
+        {success && (
+          <div className="view-alert view-success-alert" role="status">
+            <FaIdCard />
+            <span>{success}</span>
+          </div>
+        )}
 
         {!cards.length ? (
           <div className="empty-cards">
             <div className="empty-cards-icon"><FaIdCard /></div>
+            <span className="empty-cards-eyebrow">YOUR SPACE IS READY</span>
             <h2>No Digital Cards Found</h2>
-            <p>You have not created a digital visiting card yet.</p>
+            <p>Create your first digital visiting card and keep your professional contact details ready to share.</p>
             <button
-              className="primary-button"
+              type="button"
+              className="view-create-button empty-create-button"
               onClick={() => navigate("/dashboard/upload")}
             >
-              Create Digital Card
+              <FaIdCard />
+              Create Your First Card
             </button>
           </div>
         ) : (
@@ -424,6 +486,7 @@ function Viewsection() {
 
                   <div className="card-actions">
                     <button
+                      type="button"
                       className="card-action-button"
                       onClick={() => handleView(card)}
                       disabled={busy}
@@ -432,6 +495,7 @@ function Viewsection() {
                     </button>
 
                     <button
+                      type="button"
                       className="card-action-button"
                       onClick={() => handleEdit(card)}
                       disabled={busy}
@@ -440,14 +504,16 @@ function Viewsection() {
                     </button>
 
                     <button
+                      type="button"
                       className="card-action-button"
                       onClick={() => handleQr(card)}
                       disabled={busy}
                     >
-                      <FaQrcode /> QR
+                      <FaQrcode /> QR Code
                     </button>
 
                     <button
+                      type="button"
                       className="card-action-button delete-action"
                       onClick={() => handleDelete(id)}
                       disabled={busy}

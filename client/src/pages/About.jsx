@@ -29,12 +29,12 @@ const techStack = [
   {
     icon: Workflow,
     name: "Vite & Render",
-    description: "Builds and deploys the app."
+    description: "Builds and deploys the application."
   },
   {
     icon: Box,
     name: "Three.js",
-    description: "Creates interactive 3D scenes."
+    description: "Creates interactive 3D experiences."
   }
 ];
 
@@ -42,49 +42,49 @@ const features = [
   {
     icon: CreditCard,
     title: "Upload Card",
-    description: "Create digital cards with your details."
+    description: "Create digital visiting cards by adding your personal and professional details."
   },
   {
     icon: Eye,
     title: "View Cards",
-    description: "View, edit, and manage your cards."
+    description: "View, edit, and manage all your digital visiting cards in one place."
   },
   {
     icon: ScanLine,
     title: "Scan Card",
-    description: "Scan QR codes using an image or camera."
+    description: "Scan QR codes using an uploaded image or your device camera."
   },
   {
     icon: Box,
     title: "AR Simulation",
-    description: "Explore cards in interactive 3D."
+    description: "Explore digital visiting cards through interactive 3D experiences."
   }
 ];
 
 const steps = [
   {
     title: "Create or Upload",
-    description: "Add your digital card details.",
+    description: "Add your personal and professional details to create a digital card.",
     icon: CreditCard
   },
   {
     title: "Manage Cards",
-    description: "View, edit, or delete your cards.",
+    description: "View, edit, update, or delete your existing digital cards.",
     icon: Eye
   },
   {
     title: "Scan QR Codes",
-    description: "Upload a QR image or use your camera.",
+    description: "Upload a QR code image or scan directly using your camera.",
     icon: ScanLine
   },
   {
     title: "Explore 3D Scenes",
-    description: "Experience cards in 3D.",
+    description: "Experience your digital visiting cards in interactive 3D.",
     icon: Box
   },
   {
     title: "Connect & Share",
-    description: "Access and share contact details.",
+    description: "Share your digital card and make networking easier.",
     icon: Share2
   }
 ];
@@ -98,36 +98,44 @@ function About() {
         </div>
 
         <div className="about-content">
-          <div className="about-panel overview-panel">
-            <div className="panel-section-heading">
-              <h3>PROJECT OVERVIEW</h3>
+          <div className="top-grid">
+            <div className="about-panel overview-panel">
+              <div className="panel-section-heading">
+                <span className="section-label">INTRODUCTION</span>
+                <h3>Project Overview</h3>
+              </div>
+
+              <p className="overview-description">
+                CardVista is a digital visiting card platform designed
+                to make professional networking simple, smart, and
+                interactive. It allows users to create, manage, scan,
+                and share digital visiting cards effortlessly.
+                With integrated QR scanning and interactive 3D
+                experiences, CardVista provides a modern way to
+                connect and exchange professional information.
+              </p>
             </div>
 
-            <p className="overview-description">
-              CardVista is a digital visiting card platform that makes
-              networking simple. Create, manage, scan, and explore
-              digital cards with interactive 3D experiences.
-            </p>
-          </div>
+            <div className="about-panel tech-panel">
+              <div className="panel-section-heading">
+                <span className="section-label">DEVELOPMENT TOOLS</span>
+                <h3>Technology Stack</h3>
+              </div>
 
-          <div className="about-panel tech-panel">
-            <div className="panel-section-heading">
-              <h3>TECH STACK</h3>
-            </div>
+              <div className="tech-grid">
+                {techStack.map(({ icon: Icon, name, description }) => (
+                  <div className="tech-item" key={name}>
+                    <div className="tech-icon">
+                      <Icon size={21} />
+                    </div>
 
-            <div className="tech-grid">
-              {techStack.map(({ icon: Icon, name, description }) => (
-                <div className="tech-item" key={name}>
-                  <div className="tech-icon">
-                    <Icon size={21} />
+                    <div className="tech-info">
+                      <h4>{name}</h4>
+                      <p>{description}</p>
+                    </div>
                   </div>
-
-                  <div className="tech-info">
-                    <h4>{name}</h4>
-                    <p>{description}</p>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
 

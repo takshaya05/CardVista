@@ -141,8 +141,8 @@ function Scansection() {
 
       setError(
         message.includes("permission") ||
-          message.includes("notallowed") ||
-          message.includes("denied")
+        message.includes("notallowed") ||
+        message.includes("denied")
           ? "Camera permission was denied. Please allow camera access and try again."
           : message.includes("camera") || message.includes("device")
           ? "Unable to access the camera. Please check your camera and browser permissions."
@@ -196,6 +196,7 @@ function Scansection() {
       imageScannerRef.current = scanner;
 
       const result = await scanner.scanFile(selectedFile, false);
+
       scanner.clear();
       imageScannerRef.current = null;
 
@@ -233,6 +234,7 @@ function Scansection() {
           try {
             scanner.clear();
           } catch {}
+
           scannerRef.current = null;
         });
       }
@@ -246,12 +248,13 @@ function Scansection() {
   }, []);
 
   return (
-    <section className="dashboard-section section">
-      <div className="section-container">
-        <div className="page-top">
+    <section className="scan-section">
+      <div className="scan-container">
+
+        <div className="scan-topbar">
           <button
             type="button"
-            className="back-button"
+            className="scan-back-button"
             onClick={async () => {
               await stopCamera();
               navigate("/dashboard");
@@ -259,50 +262,91 @@ function Scansection() {
             disabled={scanning && !cameraActive}
           >
             <FaArrowLeft />
-            Dashboard
+            <span>Dashboard</span>
           </button>
+
+          <div className="scan-status">
+            <span className="scan-status-dot" />
+            CARDVISTA STUDIO
+          </div>
         </div>
 
-        <div className="page-heading">
-          <span className="section-label">QR SCANNER</span>
-          <h1>Scan a CardVista Card</h1>
+        <div className="scan-heading">
+          <div className="scan-eyebrow">
+            <FaQrcode />
+            QR CODE SCANNER
+          </div>
+
+          <h1>Scan Your <span>Card.</span></h1>
+
           <p>
-            Scan a digital visiting card using your camera or upload a QR
-            code image.
+            Instantly access professional digital visiting cards by scanning
+            a QR code with your camera or uploading an image.
           </p>
         </div>
 
-        {error && <div className="form-error">{error}</div>}
-        {success && <div className="form-success">{success}</div>}
+        {error && (
+          <div className="scan-alert scan-alert-error" role="alert">
+            <FaTimes />
+            <span>{error}</span>
+          </div>
+        )}
+
+        {success && (
+          <div className="scan-alert scan-alert-success" role="status">
+            <FaQrcode />
+            <span>{success}</span>
+          </div>
+        )}
 
         <div className="scanner-grid">
+
           <div className="scanner-card">
-            <div className="scanner-icon">
-              <FaCamera />
+
+            <div className="scanner-card-header">
+              <div className="scanner-icon">
+                <FaCamera />
+              </div>
+
+              <span className="scanner-card-number">01</span>
             </div>
 
+            <span className="scanner-card-label">CAMERA SCANNER</span>
+
             <h2>Scan with Camera</h2>
+
             <p>
-              Use your device camera to scan a CardVista QR code and open
-              the associated digital visiting card.
+              Use your device camera to scan a CardVista QR code and
+              instantly open the associated digital visiting card.
             </p>
 
             {!cameraActive && (
               <div className="camera-placeholder">
-                <FaQrcode />
-                <span>Camera Scanner</span>
+                <div className="scanner-preview-icon">
+                  <FaQrcode />
+                </div>
+
+                <span>CAMERA SCANNER READY</span>
+
+                <small>
+                  Position a QR code inside the camera frame
+                </small>
               </div>
             )}
 
             <div
               id="cardvista-camera-reader"
-              className={cameraActive ? "camera-reader active" : "camera-reader"}
+              className={
+                cameraActive
+                  ? "camera-reader active"
+                  : "camera-reader"
+              }
             />
 
             {!cameraActive ? (
               <button
                 type="button"
-                className="primary-button"
+                className="scan-primary-button"
                 onClick={startCamera}
                 disabled={scanning}
               >
@@ -312,7 +356,7 @@ function Scansection() {
             ) : (
               <button
                 type="button"
-                className="secondary-button"
+                className="scan-secondary-button"
                 onClick={stopCamera}
               >
                 <FaTimes />
@@ -322,26 +366,47 @@ function Scansection() {
 
             {scanning && cameraActive && (
               <p className="scanner-status">
+                <span className="scanner-live-dot" />
                 Point your camera at a CardVista QR code.
               </p>
             )}
+
           </div>
 
           <div className="scanner-card">
-            <div className="scanner-icon">
-              <FaUpload />
+
+            <div className="scanner-card-header">
+              <div className="scanner-icon">
+                <FaUpload />
+              </div>
+
+              <span className="scanner-card-number">02</span>
             </div>
 
+            <span className="scanner-card-label">IMAGE SCANNER</span>
+
             <h2>Upload QR Image</h2>
+
             <p>
               Select a QR code image from your device to identify the
-              associated CardVista digital card.
+              associated CardVista digital visiting card.
             </p>
 
             <label className="qr-upload-area">
-              <FaImage />
-              <span>{selectedFile?.name || "Select QR Image"}</span>
-              <small>PNG, JPG or JPEG</small>
+              <div className="qr-upload-icon">
+                <FaImage />
+              </div>
+
+              <span className="qr-upload-title">
+                {selectedFile?.name || "Choose a QR image"}
+              </span>
+
+              <small>PNG, JPG or JPEG · Maximum 10 MB</small>
+
+              <span className="qr-upload-browse">
+                <FaUpload />
+                Browse Files
+              </span>
 
               <input
                 ref={fileInputRef}
@@ -353,20 +418,25 @@ function Scansection() {
             </label>
 
             {selectedFile && (
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={clearSelectedFile}
-                disabled={scanning}
-              >
-                <FaTimes />
-                Remove Image
-              </button>
+              <div className="selected-file-info">
+                <FaImage />
+
+                <span>{selectedFile.name}</span>
+
+                <button
+                  type="button"
+                  onClick={clearSelectedFile}
+                  disabled={scanning}
+                  aria-label="Remove selected image"
+                >
+                  <FaTimes />
+                </button>
+              </div>
             )}
 
             <button
               type="button"
-              className="primary-button"
+              className="scan-primary-button"
               onClick={scanUploadedImage}
               disabled={!selectedFile || scanning}
             >
@@ -375,8 +445,10 @@ function Scansection() {
             </button>
 
             <div id="cardvista-image-reader" className="hidden-reader" />
+
           </div>
         </div>
+
       </div>
     </section>
   );
