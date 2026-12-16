@@ -22,7 +22,7 @@ function Scansection() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const apiUrl = import.meta.env.VITE_API_URL || "https://cardvista-backend.onrender.com";
+  const apiUrl = import.meta.env.VITE_API_URL || "https://cardvista-server.onrender.com";
 
   const fetchCard = async (cardId) => {
     if (!cardId) throw new Error("Invalid CardVista card ID.");

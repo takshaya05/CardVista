@@ -25,7 +25,7 @@ import { QRCodeCanvas } from "qrcode.react";
 function Viewsection() {
   const navigate = useNavigate();
   const qrCanvasRef = useRef(null);
-  const apiUrl = import.meta.env.VITE_API_URL || "https://cardvista-backend.onrender.com";
+  const apiUrl = import.meta.env.VITE_API_URL || "https://cardvista-server.onrender.com";
 
   const emptyForm = {
     name: "",

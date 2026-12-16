@@ -47,7 +47,7 @@ function Uploadsection() {
 
   const apiUrl =
     import.meta.env.VITE_API_URL ||
-    "https://cardvista-backend.onrender.com";
+    "https://cardvista-server.onrender.com";
 
   const fields = [
     {
