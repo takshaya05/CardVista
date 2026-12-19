@@ -11,10 +11,10 @@ CardVista is an AR-enabled digital visiting card platform that allows users to c
 ## Features
 
 - **Digital Card Management:** Create, upload, edit, view, and delete digital visiting cards.
-- **3D Visualization:** Explore interactive holographic cards with rotation, zoom, avatars, and voice introductions.
+- **3D Visualization:** Explore interactive holographic cards with rotation and zoom.
 - **QR Code Scanning:** Scan cards using uploaded QR images or a webcam.
 - **Interactive Contact Actions:** Access Call, Email, Website, Maps, LinkedIn, and Instagram.
-- **Customizable AR Scenes:** Personalize environments, themes, background effects, and music.
+- **Customizable AR Scenes:** Personalize environments, themes and background effects.
 
 ## Tech Stack
 
