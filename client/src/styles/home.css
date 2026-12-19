@@ -3,8 +3,8 @@
   position: relative;
   overflow: hidden;
   display: flex;
-  align-items: center;
-  padding: 25px 0;
+  align-items: flex-start;
+  padding: 50px 0;
 }
 
 .home::before,
@@ -68,11 +68,11 @@
 
 .home-container {
   width: min(var(--max-width), calc(100% - 40px));
-  margin: 0 auto;
+  margin: -10px auto 0;
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  gap: 40px;
+  gap: 25px;
   position: relative;
   z-index: 2;
 }
@@ -81,6 +81,64 @@
   max-width: 650px;
   position: relative;
   z-index: 2;
+}
+
+.home-visual {
+  min-height: 370px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.home-container .home-content,
+.home-container .home-visual {
+  animation: none;
+  transform: translateX(0);
+}
+
+.home-container.home-animate .home-content {
+  animation: cardVistaEnterLeft 0.7s ease-out both;
+}
+
+.home-container.home-animate .home-visual {
+  animation: cardVistaEnterRight 0.7s ease-out both;
+}
+
+.home-content h1 {
+  animation: floatingHeading 5s ease-in-out infinite;
+}
+
+.home-content h2 {
+  animation: floatingHeading 5s ease-in-out infinite;
+}
+
+@keyframes floatingHeading {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-11px);
+  }
+}
+
+@keyframes cardVistaEnterLeft {
+  from {
+    transform: translateX(-180px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes cardVistaEnterRight {
+  from {
+    transform: translateX(180px);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 .home-content h1 {
@@ -211,14 +269,6 @@
   border-color: var(--accent-light);
 }
 
-.home-visual {
-  min-height: 490px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
 .home-logo-container {
   width: 100%;
   display: flex;
@@ -248,6 +298,18 @@
     drop-shadow(0 0 18px rgba(53, 212, 223, 0.45))
     drop-shadow(0 0 38px rgba(53, 212, 223, 0.18))
     drop-shadow(0 0 55px rgba(93, 157, 245, 0.1));
+  transition:
+    transform 0.45s ease,
+    filter 0.45s ease;
+  will-change: transform, filter;
+}
+
+.home-logo-card:hover .hero-logo {
+  transform: scale(1.045);
+  filter:
+    drop-shadow(0 0 22px rgba(53, 212, 223, 0.65))
+    drop-shadow(0 0 45px rgba(53, 212, 223, 0.3))
+    drop-shadow(0 0 65px rgba(93, 157, 245, 0.22));
 }
 
 .visual-glow {
@@ -403,7 +465,7 @@
 @media (max-width: 700px) {
   .home {
     min-height: auto;
-    padding: 35px 0 50px;
+    padding: 10px 0 15px;
   }
 
   .home-container {
@@ -523,14 +585,5 @@
   .orbit-three {
     width: 250px;
     height: 250px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home *,
-  .home *::before,
-  .home *::after {
-    animation: none !important;
-    transition: none !important;
   }
 }

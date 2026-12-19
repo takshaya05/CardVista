@@ -2,7 +2,7 @@
 
 .view-section {
   min-height: 100vh;
-  padding: 28px 4%;
+  padding: 5px 4% 80px;
   color: var(--text-primary, #eaf5f7);
   background:
     radial-gradient(ellipse at 15% 10%, rgba(36, 193, 207, 0.08), transparent 35%),
@@ -56,8 +56,10 @@
   align-items: center;
   gap: 8px;
   color: #73949d;
-  font: 9px "JetBrains Mono", monospace;
-  letter-spacing: 1.5px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
 .view-status-dot {
@@ -87,8 +89,10 @@
   gap: 8px;
   margin-bottom: 10px;
   color: #60dce7;
-  font: 10px "JetBrains Mono", monospace;
-  letter-spacing: 1.7px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
 .view-heading h1 {
@@ -175,8 +179,10 @@
 
 .view-overview > div:nth-child(2) span {
   color: #6e929d;
-  font: 8px "JetBrains Mono", monospace;
-  letter-spacing: 1.2px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
 }
 
 .view-overview > div:nth-child(2) strong {
@@ -491,8 +497,10 @@
 .empty-cards-eyebrow {
   margin-top: 17px;
   color: #60dce7;
-  font: 8px "JetBrains Mono", monospace;
-  letter-spacing: 1.5px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
 }
 
 .empty-cards h2 {
@@ -552,8 +560,10 @@
 
 .card-modal-header .section-label {
   color: #60dce7;
-  font: 8px "JetBrains Mono", monospace;
-  letter-spacing: 1.4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
 }
 
 .card-modal-header h2 {
@@ -862,7 +872,7 @@
   }
 
   .view-status {
-    font-size: 7px;
+    font-size: 9px;
     letter-spacing: 1px;
   }
 
@@ -932,7 +942,7 @@
   }
 
   .view-status {
-    font-size: 6px;
+    font-size: 8px;
   }
 }
 

@@ -5,16 +5,15 @@ import {
   Box,
   Database,
   Server,
-  Layers,
   Workflow,
   Share2
 } from "lucide-react";
 
 const techStack = [
   {
-    icon: Layers,
-    name: "React.js",
-    description: "Builds the user interface."
+    icon: Box,
+    name: "React.js & Three.js",
+    description: "Builds UI and interactive 3D experiences."
   },
   {
     icon: Server,
@@ -30,11 +29,6 @@ const techStack = [
     icon: Workflow,
     name: "Vite & Render",
     description: "Builds and deploys the application."
-  },
-  {
-    icon: Box,
-    name: "Three.js",
-    description: "Creates interactive 3D experiences."
   }
 ];
 

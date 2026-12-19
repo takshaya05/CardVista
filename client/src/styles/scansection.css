@@ -2,7 +2,7 @@
 
 .scan-section {
   min-height: 100vh;
-  padding: 28px 4% 45px;
+  padding: 5px 4% 80px;
   color: var(--text-primary, #eaf5f7);
   background:
     radial-gradient(ellipse at 15% 10%, rgba(36, 193, 207, 0.08), transparent 35%),

@@ -374,7 +374,7 @@ function Uploadsection() {
             <FaIdCard />
             DIGITAL IDENTITY
           </div>
-          <h1>Create Your <span>Digital Card.</span></h1>
+          <h1>Create Your <span>Digital Card</span></h1>
           <p>
             Build your professional identity and share your contact information
             through your digital visiting card.

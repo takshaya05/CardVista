@@ -108,6 +108,99 @@ const backgrounds = [
   "Dark"
 ];
 
+const environmentConfig = {
+  studio: {
+    preset: "studio",
+    background: "#071827",
+    ambient: 1.2,
+    directional: 3.5,
+    point: 2.5,
+    primary: "#57dce8",
+    secondary: "#3289ed"
+  },
+  city: {
+    preset: "city",
+    background: "#080b20",
+    ambient: 0.9,
+    directional: 2.8,
+    point: 3.5,
+    primary: "#448aff",
+    secondary: "#a855f7"
+  },
+  sunset: {
+    preset: "sunset",
+    background: "#241326",
+    ambient: 1.1,
+    directional: 3.2,
+    point: 3,
+    primary: "#ff9c52",
+    secondary: "#ffcf70"
+  },
+  forest: {
+    preset: "forest",
+    background: "#061d19",
+    ambient: 1.2,
+    directional: 2.7,
+    point: 2.5,
+    primary: "#54e6a5",
+    secondary: "#a3e635"
+  },
+  warehouse: {
+    preset: "warehouse",
+    background: "#17191e",
+    ambient: 0.9,
+    directional: 4,
+    point: 2.5,
+    primary: "#ffb45c",
+    secondary: "#60a5fa"
+  },
+  lobby: {
+    preset: "apartment",
+    background: "#241d13",
+    ambient: 1.3,
+    directional: 3.2,
+    point: 2.8,
+    primary: "#f4d27c",
+    secondary: "#fff0c2"
+  },
+  night: {
+    preset: "night",
+    background: "#08091d",
+    ambient: 0.7,
+    directional: 2,
+    point: 3.5,
+    primary: "#657bff",
+    secondary: "#bd75ff"
+  },
+  dawn: {
+    preset: "dawn",
+    background: "#261b2b",
+    ambient: 1.1,
+    directional: 3,
+    point: 2.5,
+    primary: "#ffb6a0",
+    secondary: "#9bafff"
+  },
+  dusk: {
+    preset: "sunset",
+    background: "#21152c",
+    ambient: 1,
+    directional: 2.8,
+    point: 3,
+    primary: "#ff7c88",
+    secondary: "#8e75ef"
+  },
+  neutral: {
+    preset: "studio",
+    background: "#18232b",
+    ambient: 1.2,
+    directional: 3,
+    point: 2,
+    primary: "#d4e1e8",
+    secondary: "#9db4c2"
+  }
+};
+
 const initialCard = {
   name: "",
   designation: "",
@@ -124,7 +217,7 @@ const demoCard = {
   name: "CardVista Demo",
   designation: "Creative Designer",
   company: "CardVista Studio",
-  phone: "+1 555 010 2020",
+  phone: "+91 0000000000",
   email: "hello@cardvista.demo",
   website: "https://cardvista.demo",
   location: "Digital Business Studio",
@@ -137,20 +230,7 @@ function getCardId(card, index) {
 }
 
 function getEnvironmentPreset(environment) {
-  const presets = {
-    studio: "studio",
-    city: "city",
-    sunset: "sunset",
-    forest: "forest",
-    warehouse: "warehouse",
-    lobby: "apartment",
-    night: "night",
-    dawn: "dawn",
-    dusk: "sunset",
-    neutral: "studio"
-  };
-
-  return presets[environment] || "studio";
+  return environmentConfig[environment]?.preset || "studio";
 }
 
 function getSafeUrl(value) {
@@ -454,7 +534,7 @@ function BusinessCard({
             opacity={materialSettings.opacity}
             clearcoat={clearcoat}
             clearcoatRoughness={0.15}
-            envMapIntensity={1.8}
+            envMapIntensity={2}
           />
         </RoundedBox>
 
@@ -477,6 +557,203 @@ function BusinessCard({
   );
 }
 
+function EnvironmentDecorations({ environment, config }) {
+  const particles = useMemo(
+    () =>
+      Array.from({ length: 65 }, (_, i) => ({
+        position: [
+          (Math.random() - 0.5) * 12,
+          (Math.random() - 0.5) * 7,
+          -2 - Math.random() * 5
+        ],
+        size: 0.012 + Math.random() * 0.025
+      })),
+    [environment]
+  );
+
+  const ringRef = useRef();
+
+  useFrame((state, delta) => {
+    if (ringRef.current) {
+      ringRef.current.rotation.z += delta * 0.08;
+    }
+  });
+
+  return (
+    <group>
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, -2.25, 0]}
+        receiveShadow
+      >
+        <planeGeometry args={[35, 35]} />
+        <meshStandardMaterial
+          color={config.background}
+          metalness={0.55}
+          roughness={0.35}
+        />
+      </mesh>
+
+      <group position={[0, -2.12, 0]}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[2.3, 2.36, 96]} />
+          <meshBasicMaterial
+            color={config.primary}
+            transparent
+            opacity={0.8}
+          />
+        </mesh>
+
+        <mesh
+          ref={ringRef}
+          rotation={[-Math.PI / 2, 0, 0]}
+        >
+          <ringGeometry args={[2.65, 2.68, 96]} />
+          <meshBasicMaterial
+            color={config.secondary}
+            transparent
+            opacity={0.65}
+          />
+        </mesh>
+
+        <mesh rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[3.05, 3.07, 96]} />
+          <meshBasicMaterial
+            color={config.primary}
+            transparent
+            opacity={0.25}
+          />
+        </mesh>
+      </group>
+
+      {particles.map((particle, index) => (
+        <mesh
+          key={index}
+          position={particle.position}
+        >
+          <sphereGeometry args={[particle.size, 8, 8]} />
+          <meshBasicMaterial
+            color={
+              index % 2 === 0
+                ? config.primary
+                : config.secondary
+            }
+            transparent
+            opacity={0.65}
+          />
+        </mesh>
+      ))}
+
+      {environment === "lobby" &&
+        [-5, 5].map((x) => (
+          <mesh
+            key={x}
+            position={[x, 0, -4]}
+          >
+            <boxGeometry args={[0.3, 5, 0.3]} />
+            <meshStandardMaterial
+              color="#b49b71"
+              metalness={0.6}
+              roughness={0.25}
+            />
+          </mesh>
+        ))}
+
+      {environment === "warehouse" &&
+        [-4, 4].map((x) => (
+          <mesh
+            key={x}
+            position={[x, 1, -4]}
+          >
+            <boxGeometry args={[0.15, 5, 0.15]} />
+            <meshStandardMaterial
+              color="#59616b"
+              metalness={0.8}
+              roughness={0.4}
+            />
+          </mesh>
+        ))}
+
+      {environment === "forest" &&
+        [-5, -3, 3, 5].map((x) => (
+          <group key={x} position={[x, -0.4, -4]}>
+            <mesh position={[0, 1.2, 0]}>
+              <coneGeometry args={[0.9, 2.5, 8]} />
+              <meshStandardMaterial
+                color="#174b32"
+                roughness={0.9}
+              />
+            </mesh>
+
+            <mesh position={[0, -0.4, 0]}>
+              <cylinderGeometry args={[0.12, 0.18, 1.5, 8]} />
+              <meshStandardMaterial color="#513a2a" />
+            </mesh>
+          </group>
+        ))}
+
+      {environment === "city" &&
+        [-5, -3.5, 3.5, 5].map((x, index) => (
+          <group key={x} position={[x, -0.1, -5]}>
+            <mesh position={[0, 1.3, 0]}>
+              <boxGeometry
+                args={[
+                  0.8,
+                  2.5 + (index % 2) * 1.5,
+                  0.8
+                ]}
+              />
+              <meshStandardMaterial
+                color="#17243c"
+                metalness={0.7}
+                roughness={0.3}
+              />
+            </mesh>
+          </group>
+        ))}
+
+      {environment === "studio" && (
+        <group position={[0, 1.5, -4]}>
+          <mesh>
+            <torusGeometry args={[2.7, 0.018, 8, 100]} />
+            <meshBasicMaterial
+              color={config.primary}
+              transparent
+              opacity={0.55}
+            />
+          </mesh>
+        </group>
+      )}
+
+      {environment === "night" && (
+        <group position={[0, 3.2, -5]}>
+          <mesh>
+            <sphereGeometry args={[0.38, 32, 32]} />
+            <meshBasicMaterial
+              color="#b6baff"
+              transparent
+              opacity={0.8}
+            />
+          </mesh>
+        </group>
+      )}
+
+      {environment === "sunset" && (
+        <group position={[0, 2.5, -6]}>
+          <mesh>
+            <circleGeometry args={[1.15, 64]} />
+            <meshBasicMaterial
+              color="#ff9c52"
+              transparent
+              opacity={0.75}
+            />
+          </mesh>
+        </group>
+      )}
+    </group>
+  );
+}
+
 function Scene({
   card,
   theme,
@@ -488,57 +765,74 @@ function Scene({
   environment,
   thickness
 }) {
+  const config =
+    environmentConfig[environment] ||
+    environmentConfig.studio;
+
   return (
     <>
-      <ambientLight intensity={0.8} />
+      <ambientLight intensity={config.ambient} />
 
       <hemisphereLight
-        skyColor="#d9f5ff"
-        groundColor="#152431"
-        intensity={0.65}
+        skyColor={config.secondary}
+        groundColor={config.background}
+        intensity={0.8}
       />
 
       <directionalLight
-        position={[4, 6, 5]}
-        intensity={2.4}
+        position={[4, 7, 5]}
+        intensity={config.directional}
         color="#ffffff"
         castShadow
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
-        shadow-camera-far={15}
-        shadow-camera-left={-5}
-        shadow-camera-right={5}
-        shadow-camera-top={5}
-        shadow-camera-bottom={-5}
+        shadow-camera-far={20}
+        shadow-camera-left={-6}
+        shadow-camera-right={6}
+        shadow-camera-top={6}
+        shadow-camera-bottom={-6}
         shadow-bias={-0.0002}
       />
 
-      <directionalLight
-        position={[-4, 2, -3]}
-        intensity={1.1}
-        color={theme.primary}
+      <pointLight
+        position={[-4, 2, 3]}
+        intensity={config.point}
+        color={config.primary}
+        distance={12}
+        decay={2}
       />
 
       <pointLight
-        position={[-4, -2, 3]}
-        intensity={1.3}
-        color={theme.glow}
+        position={[4, 3, -3]}
+        intensity={2.5}
+        color={config.secondary}
+        distance={12}
+        decay={2}
       />
 
-      <pointLight
-        position={[3, 3, -4]}
-        intensity={1}
-        color="#b9dfff"
+      <spotLight
+        position={[0, 6, 3]}
+        intensity={2.5}
+        angle={0.6}
+        penumbra={0.8}
+        distance={15}
+        color={config.primary}
       />
 
       <Suspense fallback={null}>
         <Environment
           key={environment}
-          preset={getEnvironmentPreset(environment)}
+          preset={config.preset}
           resolution={512}
           background={false}
+          environmentIntensity={1.8}
         />
       </Suspense>
+
+      <EnvironmentDecorations
+        environment={environment}
+        config={config}
+      />
 
       <BusinessCard
         card={card}
@@ -552,11 +846,11 @@ function Scene({
       />
 
       <ContactShadows
-        position={[0, -1.55, 0]}
-        opacity={0.55}
-        scale={5.5}
+        position={[0, -2.08, 0]}
+        opacity={0.65}
+        scale={6}
         blur={2.5}
-        far={4}
+        far={5}
         resolution={512}
         color="#02080d"
       />
@@ -1032,7 +1326,7 @@ function Arsimulation() {
 
           <div className="ar-brand-status">
             <span className="ar-status-dot" />
-            CARDVISTA AR STUDIO
+            CARDVISTA STUDIO
           </div>
         </header>
 
@@ -1043,7 +1337,7 @@ function Arsimulation() {
           </div>
 
           <h1>
-            Explore Your <span>3D Card.</span>
+            Explore Your <span>3D Card</span>
           </h1>
 
           <p>
@@ -1117,7 +1411,7 @@ function Arsimulation() {
                   <Canvas
                     shadows
                     camera={{ position: [0, 0, 6.4], fov: 40 }}
-                    dpr={[1, 1.75]}
+                    dpr={[1, 1.5]}
                     gl={{
                       antialias: true,
                       alpha: true,

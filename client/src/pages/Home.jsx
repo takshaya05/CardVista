@@ -5,10 +5,21 @@ import {
   ScanLine,
   Box
 } from "lucide-react";
+
 import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 function Home() {
   const navigate = useNavigate();
+  const [animate, setAnimate] = useState(false);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      setAnimate(true);
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const features = [
     { icon: Upload, title: "Upload Card" },
@@ -19,11 +30,14 @@ function Home() {
 
   return (
     <section className="home section">
+
       <div className="home-background-glow glow-cyan" />
       <div className="home-background-glow glow-blue" />
 
-      <div className="home-container">
+      <div className={`home-container ${animate ? "home-animate" : ""}`}>
+
         <div className="home-content">
+
           <h1>CARDVISTA</h1>
 
           <h2>SCAN, VIEW, CONNECT</h2>
@@ -35,38 +49,49 @@ function Home() {
           </p>
 
           <div className="home-features">
+
             {features.map((feature, index) => {
               const Icon = feature.icon;
 
               return (
                 <div className="home-feature-item" key={index}>
+
                   <div className="home-feature-icon">
                     <Icon size={19} />
                   </div>
+
                   <span>{feature.title}</span>
+
                 </div>
               );
             })}
+
           </div>
 
           <div className="home-actions">
+
             <button
               className="primary-button"
               onClick={() => navigate("/dashboard")}
             >
-              Start <ArrowRight size={18} />
+              Explore CardVista
+              <ArrowRight size={18} />
             </button>
 
             <button
               className="secondary-button"
               onClick={() => navigate("/about")}
             >
-              Explore <ArrowRight size={18} />
+              About CardVista
+              <ArrowRight size={18} />
             </button>
+
           </div>
+
         </div>
 
         <div className="home-visual">
+
           <div className="visual-orbit orbit-one" />
           <div className="visual-orbit orbit-two" />
           <div className="visual-orbit orbit-three" />
@@ -74,13 +99,17 @@ function Home() {
           <div className="visual-glow" />
 
           <div className="home-logo-container">
+
             <div className="home-logo-card">
+
               <img
                 src="/CardVista.png"
                 alt="CardVista"
                 className="hero-logo"
               />
+
             </div>
+
           </div>
 
           <div className="floating-tag tag-top">
@@ -92,8 +121,11 @@ function Home() {
             <ScanLine size={15} />
             <span>Scan & Connect</span>
           </div>
+
         </div>
+
       </div>
+
     </section>
   );
 }

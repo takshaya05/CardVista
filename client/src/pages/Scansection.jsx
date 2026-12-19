@@ -277,7 +277,7 @@ function Scansection() {
             QR CODE SCANNER
           </div>
 
-          <h1>Scan Your <span>Card.</span></h1>
+          <h1>Scan Your <span>Card</span></h1>
 
           <p>
             Instantly access professional digital visiting cards by scanning

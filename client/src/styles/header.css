@@ -180,3 +180,16 @@
     font-size: 14px;
   }
 }
+
+.header {
+  animation: headerFloat 5s ease-in-out infinite;
+}
+
+@keyframes headerFloat {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -5px);
+  }
+}

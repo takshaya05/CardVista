@@ -1,7 +1,7 @@
 .footer {
   position: relative;
   width: min(var(--max-width), calc(100% - 32px));
-  margin: 16px auto;
+  margin: 0 auto 5px;
   border: 1px solid rgba(122, 190, 220, 0.12);
   border-radius: 16px;
   background: linear-gradient(135deg, rgba(3, 10, 16, 0.97), rgba(2, 7, 11, 0.96));
@@ -122,5 +122,18 @@
 
   .footer-container {
     padding: 14px 12px;
+  }
+}
+
+.footer {
+  animation: footerFloat 6s ease-in-out infinite;
+}
+
+@keyframes footerFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
   }
 }

@@ -1,12 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
 .upload-section {
   min-height: 100vh;
-  padding: 28px 4%;
+  padding: 5px 4% 80px;
   background:
     radial-gradient(ellipse at 15% 10%, rgba(36, 193, 207, 0.08), transparent 35%),
     radial-gradient(ellipse at 90% 70%, rgba(42, 104, 160, 0.07), transparent 35%),
     var(--bg-primary, #050c13);
   color: var(--text-primary, #eaf5f7);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.upload-section *,
+.upload-section *::before,
+.upload-section *::after {
   font-family: inherit;
+}
+
+.upload-section .upload-status,
+.upload-section .upload-eyebrow,
+.upload-section .required-label,
+.upload-section .completion-info span,
+.upload-section .completion-info strong,
+.upload-section .character-count,
+.upload-section .preview-heading span,
+.upload-section .preview-brand,
+.upload-section .preview-card-top > span,
+.upload-section .preview-card-footer {
+  font-family: 'JetBrains Mono', monospace;
 }
 
 .upload-container {
@@ -53,7 +74,7 @@
   align-items: center;
   gap: 8px;
   color: #73949d;
-  font: 9px "JetBrains Mono", monospace;
+  font-size: 9px;
   letter-spacing: 1.5px;
 }
 
@@ -76,14 +97,14 @@
   gap: 8px;
   margin-bottom: 10px;
   color: #60dce7;
-  font: 10px "JetBrains Mono", monospace;
+  font-size: 10px;
   letter-spacing: 1.7px;
 }
 
 .upload-heading h1 {
   margin: 0;
   font-size: clamp(30px, 3.5vw, 43px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -1.5px;
   line-height: 1.2;
 }
@@ -150,6 +171,7 @@
   margin: 0;
   color: #edf9fa;
   font-size: 16px;
+  font-weight: 600;
 }
 
 .upload-card-heading p {
@@ -161,7 +183,7 @@
 .required-label {
   margin-left: auto;
   color: #6bdce5;
-  font: 8px "JetBrains Mono", monospace;
+  font-size: 8px;
   letter-spacing: 1px;
   white-space: nowrap;
 }
@@ -178,7 +200,7 @@
 
 .completion-info span,
 .completion-info strong {
-  font: 9px "JetBrains Mono", monospace;
+  font-size: 9px;
   color: #7d9da5;
 }
 
@@ -244,7 +266,6 @@
   border-radius: 8px;
   background: rgba(2, 11, 17, 0.58);
   color: #e8f7f8;
-  font-family: inherit;
   font-size: 10px;
   transition: 0.25s ease;
 }
@@ -287,7 +308,6 @@
 
 .character-count {
   flex-shrink: 0;
-  font-family: "JetBrains Mono", monospace;
 }
 
 .upload-field.has-error input {
@@ -474,13 +494,14 @@
 
 .preview-heading span {
   color: #61d5df;
-  font: 9px "JetBrains Mono", monospace;
+  font-size: 9px;
   letter-spacing: 1.4px;
 }
 
 .preview-heading h2 {
   margin: 6px 0 0;
   font-size: 16px;
+  font-weight: 600;
   color: #e6f4f5;
 }
 
@@ -511,13 +532,13 @@
   align-items: center;
   gap: 6px;
   color: #6ce1e8;
-  font: 9px "JetBrains Mono", monospace;
+  font-size: 9px;
   letter-spacing: 1px;
 }
 
 .preview-card-top > span {
   color: #658995;
-  font: 8px "JetBrains Mono", monospace;
+  font-size: 8px;
 }
 
 .preview-avatar {
@@ -542,6 +563,7 @@
   margin: 0;
   color: #efffff;
   font-size: 18px;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
@@ -618,7 +640,7 @@
   align-items: center;
   margin-top: 20px;
   color: #547780;
-  font: 8px "JetBrains Mono", monospace;
+  font-size: 8px;
   letter-spacing: 1px;
 }
 
@@ -645,6 +667,7 @@
 .preview-tip strong {
   color: #c5e1e5;
   font-size: 10px;
+  font-weight: 600;
 }
 
 .preview-tip p {

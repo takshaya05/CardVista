@@ -148,7 +148,7 @@ function Dashboard() {
 
           <div className="profile-status">
             <span></span>
-            Personal Dashboard
+            Dashboard Profile
           </div>
         </div>
 

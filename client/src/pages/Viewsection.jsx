@@ -22,10 +22,35 @@ import {
 } from "react-icons/fa";
 import { QRCodeCanvas } from "qrcode.react";
 
+function ModalHeader({ title, label = "DIGITAL CARD", onClose }) {
+  return (
+    <div className="card-modal-header">
+      <div>
+        <span className="section-label">{label}</span>
+        <h2 id="card-modal-title">{title}</h2>
+      </div>
+
+      <button
+        type="button"
+        className="modal-close-button"
+        onClick={onClose}
+        aria-label="Close modal"
+      >
+        <FaTimes />
+      </button>
+    </div>
+  );
+}
+
 function Viewsection() {
   const navigate = useNavigate();
   const qrCanvasRef = useRef(null);
-  const apiUrl = import.meta.env.VITE_API_URL || "https://cardvista-server.onrender.com";
+  const messageTimerRef = useRef(null);
+
+  const apiUrl = (
+    import.meta.env.VITE_API_URL ||
+    "https://cardvista-server.onrender.com"
+  ).replace(/\/+$/, "");
 
   const emptyForm = {
     name: "",
@@ -52,50 +77,115 @@ function Viewsection() {
 
   const getId = (card) => card?._id || card?.id;
 
+  const isBusy = (id) => activeAction?.id === id;
+
+  const isAction = (id, action) =>
+    activeAction?.id === id &&
+    activeAction?.action === action;
+
   const clearMessages = () => {
     setError("");
     setSuccess("");
-  };
 
-  const message = (type, text) => {
-    type === "error" ? setError(text) : setSuccess(text);
-    setTimeout(() => type === "error" ? setError("") : setSuccess(""), 2500);
-  };
-
-  const fetchCards = async () => {
-    try {
-      setLoading(true);
-      setError("");
-
-      const res = await fetch(`${apiUrl}/api/cards`);
-      const data = await res.json().catch(() => null);
-
-      if (!res.ok) throw new Error(data?.message || "Failed to load cards.");
-
-      setCards(Array.isArray(data) ? data : data?.cards || []);
-    } catch (err) {
-      setError(err.message || "Unable to load digital cards.");
-    } finally {
-      setLoading(false);
+    if (messageTimerRef.current) {
+      clearTimeout(messageTimerRef.current);
+      messageTimerRef.current = null;
     }
   };
 
+  const message = (type, text) => {
+    clearMessages();
+
+    if (type === "error") {
+      setError(text);
+    } else {
+      setSuccess(text);
+    }
+
+    messageTimerRef.current = setTimeout(() => {
+      setError("");
+      setSuccess("");
+      messageTimerRef.current = null;
+    }, 3000);
+  };
+
   useEffect(() => {
-    fetchCards();
+    let cancelled = false;
+
+    const loadCards = async () => {
+      try {
+        const res = await fetch(`${apiUrl}/api/cards`);
+        const data = await res.json().catch(() => null);
+
+        if (!res.ok) {
+          throw new Error(data?.message || "Failed to load cards.");
+        }
+
+        const fetchedCards = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.cards)
+            ? data.cards
+            : [];
+
+        if (!cancelled) {
+          setCards(fetchedCards);
+          setLoading(false);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.message || "Unable to load digital cards.");
+          setLoading(false);
+        }
+      }
+    };
+
+    loadCards();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [apiUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (messageTimerRef.current) {
+        clearTimeout(messageTimerRef.current);
+      }
+    };
   }, []);
 
-  const isBusy = (id) => activeAction?.id === id;
-  const isAction = (id, action) =>
-    activeAction?.id === id && activeAction?.action === action;
+  useEffect(() => {
+    if (!viewCard && !editCard && !qrCard) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        if (viewCard) {
+          setViewCard(null);
+        } else if (editCard && !isAction(getId(editCard), "edit")) {
+          setEditCard(null);
+        } else if (qrCard && !qrDownloading) {
+          setQrCard(null);
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [viewCard, editCard, qrCard, activeAction, qrDownloading]);
 
   const handleView = (card) => {
     if (isBusy(getId(card))) return;
+
     clearMessages();
     setViewCard(card);
   };
 
   const handleEdit = (card) => {
     if (isBusy(getId(card))) return;
+
     clearMessages();
     setEditErrors({});
     setEditCard({ ...emptyForm, ...card });
@@ -103,48 +193,82 @@ function Viewsection() {
 
   const handleQr = (card) => {
     if (isBusy(getId(card))) return;
+
     clearMessages();
     setQrCard(card);
   };
 
   const handleDelete = async (id) => {
-    if (isBusy(id) || !window.confirm("Are you sure you want to delete this digital card?")) return;
+    if (!id || isBusy(id)) return;
+
+    if (!window.confirm("Are you sure you want to delete this digital card?")) {
+      return;
+    }
 
     try {
       setActiveAction({ id, action: "delete" });
       clearMessages();
 
-      const res = await fetch(`${apiUrl}/api/cards/${id}`, { method: "DELETE" });
+      const res = await fetch(`${apiUrl}/api/cards/${id}`, {
+        method: "DELETE"
+      });
+
       const data = await res.json().catch(() => null);
 
-      if (!res.ok) throw new Error(data?.message || "Failed to delete card.");
+      if (!res.ok) {
+        throw new Error(data?.message || "Failed to delete card.");
+      }
 
-      setCards((prev) => prev.filter((card) => getId(card) !== id));
+      setCards((prev) =>
+        prev.filter((card) => getId(card) !== id)
+      );
+
       if (getId(viewCard) === id) setViewCard(null);
       if (getId(editCard) === id) setEditCard(null);
       if (getId(qrCard) === id) setQrCard(null);
 
       message("success", "Digital card deleted successfully.");
     } catch (err) {
-      setError(err.message || "Unable to delete digital card.");
+      message("error", err.message || "Unable to delete digital card.");
     } finally {
       setActiveAction(null);
     }
   };
 
   const handleEditChange = ({ target: { name, value } }) => {
-    if (name === "phone") value = value.replace(/[^0-9+\-\s()]/g, "");
-    if (name === "name") value = value.replace(/[^A-Za-z\s.'-]/g, "");
+    if (name === "phone") {
+      value = value.replace(/[^0-9+\-\s()]/g, "");
+    }
 
-    setEditCard((prev) => ({ ...prev, [name]: value }));
-    setEditErrors((prev) => ({ ...prev, [name]: "" }));
+    if (name === "name") {
+      value = value.replace(/[^\p{L}\p{M}\s.'-]/gu, "");
+    }
+
+    setEditCard((prev) => ({
+      ...prev,
+      [name]: value
+    }));
+
+    setEditErrors((prev) => ({
+      ...prev,
+      [name]: ""
+    }));
+
     clearMessages();
   };
 
   const validUrl = (value) => {
     if (!value?.trim()) return true;
+
     try {
-      return ["http:", "https:"].includes(new URL(value).protocol);
+      const url = /^https?:\/\//i.test(value)
+        ? new URL(value)
+        : new URL(`https://${value}`);
+
+      return (
+        ["http:", "https:"].includes(url.protocol) &&
+        url.hostname.includes(".")
+      );
     } catch {
       return false;
     }
@@ -154,58 +278,69 @@ function Viewsection() {
     if (!editCard) return false;
 
     const errors = {};
+
     const name = editCard.name?.trim() || "";
     const phone = editCard.phone?.trim() || "";
     const email = editCard.email?.trim() || "";
 
-    if (!name) errors.name = "Full name is required.";
-    else if (!/^[A-Za-z][A-Za-z\s.'-]{1,49}$/.test(name))
+    if (!name) {
+      errors.name = "Full name is required.";
+    } else if (!/^[\p{L}][\p{L}\p{M}\s.'-]{1,49}$/u.test(name)) {
       errors.name = "Enter a valid name.";
+    }
 
     if (phone) {
       const digits = phone.replace(/\D/g, "");
-      if (!/^[0-9+\-\s()]+$/.test(phone))
+
+      if (!/^[0-9+\-\s()]+$/.test(phone)) {
         errors.phone = "Invalid phone number.";
-      else if (digits.length < 7 || digits.length > 15)
+      } else if (digits.length < 7 || digits.length > 15) {
         errors.phone = "Phone number must contain 7 to 15 digits.";
+      }
     }
 
     if (
       email &&
       !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)
-    )
+    ) {
       errors.email = "Enter a valid email address.";
+    }
 
     ["website", "linkedin", "instagram"].forEach((field) => {
-      if (!validUrl(editCard[field]))
+      if (!validUrl(editCard[field])) {
         errors[field] = "Enter a valid URL.";
+      }
     });
 
     const rules = {
-      designation: /^[A-Za-z0-9\s&.,'()/-]{1,100}$/,
-      company: /^[A-Za-z0-9\s&.,'()/-]{1,100}$/,
-      location: /^[A-Za-z0-9\s.,'()/#&-]{1,150}$/
+      designation: /^[\p{L}\p{M}0-9\s&.,'()/-]{1,100}$/u,
+      company: /^[\p{L}\p{M}0-9\s&.,'()/-]{1,100}$/u,
+      location: /^[\p{L}\p{M}0-9\s.,'()/#&-]{1,150}$/u
     };
 
     Object.entries(rules).forEach(([field, regex]) => {
       const value = editCard[field]?.trim();
-      if (value && !regex.test(value))
+
+      if (value && !regex.test(value)) {
         errors[field] = `Enter a valid ${field}.`;
+      }
     });
 
     setEditErrors(errors);
-    return !Object.keys(errors).length;
+
+    return Object.keys(errors).length === 0;
   };
 
   const handleUpdate = async (e) => {
     e.preventDefault();
 
     if (!editCard || !validateForm()) {
-      setError("Please correct the highlighted fields.");
+      message("error", "Please correct the highlighted fields.");
       return;
     }
 
     const id = getId(editCard);
+
     if (!id || isBusy(id)) return;
 
     try {
@@ -221,39 +356,79 @@ function Viewsection() {
 
       const res = await fetch(`${apiUrl}/api/cards/${id}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json"
+        },
         body: JSON.stringify(dataToSend)
       });
 
       const data = await res.json().catch(() => null);
 
-      if (!res.ok)
+      if (!res.ok) {
         throw new Error(data?.message || "Failed to update card.");
+      }
+
+      const responseCard = data?.card || data;
+
+      if (
+        !responseCard ||
+        typeof responseCard !== "object" ||
+        Array.isArray(responseCard)
+      ) {
+        throw new Error("Invalid server response.");
+      }
+
+      const updatedCard = {
+        ...editCard,
+        ...responseCard
+      };
+
+      if (!getId(updatedCard)) {
+        throw new Error("Updated card ID is missing.");
+      }
 
       setCards((prev) =>
-        prev.map((card) => getId(card) === id ? data.card : card)
+        prev.map((card) =>
+          getId(card) === id ? updatedCard : card
+        )
       );
+
+      if (getId(viewCard) === id) {
+        setViewCard(updatedCard);
+      }
+
+      if (getId(qrCard) === id) {
+        setQrCard(updatedCard);
+      }
 
       setEditCard(null);
       setEditErrors({});
+
       message("success", "Digital card updated successfully.");
     } catch (err) {
-      setError(err.message || "Unable to update digital card.");
+      message("error", err.message || "Unable to update digital card.");
     } finally {
       setActiveAction(null);
     }
   };
 
-  const externalUrl = (url) =>
-    !url ? "#" : /^https?:\/\//i.test(url) ? url : `https://${url}`;
+  const externalUrl = (url) => {
+    if (!url) return "#";
+
+    return /^https?:\/\//i.test(url)
+      ? url
+      : `https://${url}`;
+  };
 
   const mapsUrl = (location) =>
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
 
   const cleanUrl = (url) =>
-    url?.replace(/^https?:\/\//i, "").replace(/\/$/, "") || "Not provided";
+    url?.replace(/^https?:\/\//i, "").replace(/\/$/, "") ||
+    "Not provided";
 
-  const qrValue = (card) => `cardvista:${getId(card)}`;
+  const qrValue = (card) =>
+    `${window.location.origin}/card/${getId(card)}`;
 
   const downloadQr = () => {
     if (!qrCard || qrDownloading) return;
@@ -262,7 +437,10 @@ function Viewsection() {
       setQrDownloading(true);
 
       const canvas = qrCanvasRef.current;
-      if (!canvas) throw new Error("QR code is not ready yet.");
+
+      if (!canvas) {
+        throw new Error("QR code is not ready yet.");
+      }
 
       const name = (qrCard.name || "CardVista-Card")
         .trim()
@@ -270,13 +448,14 @@ function Viewsection() {
         .replace(/^-+|-+$/g, "") || "CardVista-Card";
 
       const link = document.createElement("a");
+
       link.download = `${name}-QR.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
 
       message("success", "QR code downloaded successfully.");
     } catch (err) {
-      setError(err.message || "Unable to download QR code.");
+      message("error", err.message || "Unable to download QR code.");
     } finally {
       setQrDownloading(false);
     }
@@ -291,6 +470,7 @@ function Viewsection() {
           <img src="/CardVista.png" alt="CardVista" />
           <span>CARDVISTA</span>
         </div>
+
         <FaIdCard className="digital-card-mark" />
       </div>
 
@@ -356,7 +536,7 @@ function Viewsection() {
     ["instagram", "Instagram", FaInstagram, "https://instagram.com/username", "url"]
   ];
 
-  if (loading)
+  if (loading) {
     return (
       <section className="view-section">
         <div className="view-container">
@@ -369,6 +549,7 @@ function Viewsection() {
               <FaArrowLeft />
               <span>Dashboard</span>
             </button>
+
             <div className="view-status">
               <span className="view-status-dot" />
               CARDVISTA STUDIO
@@ -380,8 +561,12 @@ function Viewsection() {
               <FaIdCard />
               DIGITAL CARDS
             </div>
-            <h1>Your Digital <span>Cards.</span></h1>
-            <p>View, edit, share and manage your professional digital identity.</p>
+
+            <h1>Your Digital <span>Cards</span></h1>
+
+            <p>
+              View, edit, share and manage your professional digital identity.
+            </p>
           </div>
 
           <div className="cards-loading">
@@ -392,6 +577,7 @@ function Viewsection() {
         </div>
       </section>
     );
+  }
 
   return (
     <section className="view-section">
@@ -406,6 +592,7 @@ function Viewsection() {
             <FaArrowLeft />
             <span>Dashboard</span>
           </button>
+
           <div className="view-status">
             <span className="view-status-dot" />
             CARDVISTA STUDIO
@@ -418,9 +605,14 @@ function Viewsection() {
               <FaIdCard />
               DIGITAL CARDS
             </div>
+
             <h1>Your Digital <span>Cards.</span></h1>
-            <p>View, edit, generate QR codes, and manage your professional digital identity.</p>
+
+            <p>
+              View, edit, generate QR codes, and manage your professional digital identity.
+            </p>
           </div>
+
           <button
             type="button"
             className="view-create-button"
@@ -436,10 +628,14 @@ function Viewsection() {
           <div className="view-overview-icon">
             <FaIdCard />
           </div>
+
           <div>
             <span>YOUR COLLECTION</span>
-            <strong>{cards.length} {cards.length === 1 ? "Digital Card" : "Digital Cards"}</strong>
+            <strong>
+              {cards.length} {cards.length === 1 ? "Digital Card" : "Digital Cards"}
+            </strong>
           </div>
+
           <div className="view-overview-note">
             <span className="view-status-dot" />
             {cards.length ? "Your cards are ready to manage" : "No cards created yet"}
@@ -452,6 +648,7 @@ function Viewsection() {
             <span>{error}</span>
           </div>
         )}
+
         {success && (
           <div className="view-alert view-success-alert" role="status">
             <FaIdCard />
@@ -461,10 +658,18 @@ function Viewsection() {
 
         {!cards.length ? (
           <div className="empty-cards">
-            <div className="empty-cards-icon"><FaIdCard /></div>
+            <div className="empty-cards-icon">
+              <FaIdCard />
+            </div>
+
             <span className="empty-cards-eyebrow">YOUR SPACE IS READY</span>
+
             <h2>No Digital Cards Found</h2>
-            <p>Create your first digital visiting card and keep your professional contact details ready to share.</p>
+
+            <p>
+              Create your first digital visiting card and keep your professional contact details ready to share.
+            </p>
+
             <button
               type="button"
               className="view-create-button empty-create-button"
@@ -491,7 +696,7 @@ function Viewsection() {
                       onClick={() => handleView(card)}
                       disabled={busy}
                     >
-                      <FaEye /> {isAction(id, "view") ? "Opening..." : "View"}
+                      <FaEye /> View
                     </button>
 
                     <button
@@ -500,7 +705,7 @@ function Viewsection() {
                       onClick={() => handleEdit(card)}
                       disabled={busy}
                     >
-                      <FaEdit /> {isAction(id, "edit") ? "Editing..." : "Edit"}
+                      <FaEdit /> Edit
                     </button>
 
                     <button
@@ -518,7 +723,8 @@ function Viewsection() {
                       onClick={() => handleDelete(id)}
                       disabled={busy}
                     >
-                      <FaTrash /> {isAction(id, "delete") ? "Deleting..." : "Delete"}
+                      <FaTrash />
+                      {isAction(id, "delete") ? "Deleting..." : "Delete"}
                     </button>
                   </div>
                 </div>
@@ -530,7 +736,13 @@ function Viewsection() {
 
       {viewCard && (
         <div className="card-modal-overlay" onClick={() => setViewCard(null)}>
-          <div className="card-modal" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="card-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="card-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
             <ModalHeader title="Card Details" onClose={() => setViewCard(null)} />
 
             <div className="modal-card-preview">
@@ -538,11 +750,16 @@ function Viewsection() {
             </div>
 
             <div className="modal-actions">
-              <button className="secondary-button" onClick={() => setViewCard(null)}>
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() => setViewCard(null)}
+              >
                 Close
               </button>
 
               <button
+                type="button"
                 className="primary-button"
                 onClick={() => {
                   const card = viewCard;
@@ -554,6 +771,7 @@ function Viewsection() {
               </button>
 
               <button
+                type="button"
                 className="primary-button"
                 onClick={() => {
                   const card = viewCard;
@@ -569,8 +787,17 @@ function Viewsection() {
       )}
 
       {editCard && (
-        <div className="card-modal-overlay" onClick={() => !isAction(getId(editCard), "edit") && setEditCard(null)}>
-          <div className="card-modal edit-modal" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="card-modal-overlay"
+          onClick={() => !isAction(getId(editCard), "edit") && setEditCard(null)}
+        >
+          <div
+            className="card-modal edit-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="card-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
             <ModalHeader
               title="Edit Card"
               onClose={() => !isAction(getId(editCard), "edit") && setEditCard(null)}
@@ -591,14 +818,21 @@ function Viewsection() {
                       value={editCard[name] || ""}
                       onChange={handleEditChange}
                       placeholder={placeholder}
-                      maxLength={name === "name" ? 50 : name === "location" ? 150 : 250}
-                      inputMode={type === "url" ? "url" : type === "tel" ? "tel" : undefined}
+                      maxLength={
+                        name === "name" ? 50 : name === "location" ? 150 : 250
+                      }
+                      inputMode={
+                        type === "url" ? "url" : type === "tel" ? "tel" : undefined
+                      }
                       required={name === "name"}
                       aria-invalid={!!editErrors[name]}
+                      aria-describedby={editErrors[name] ? `error-${name}` : undefined}
                     />
 
                     {editErrors[name] && (
-                      <small className="field-error">{editErrors[name]}</small>
+                      <small className="field-error" id={`error-${name}`}>
+                        {editErrors[name]}
+                      </small>
                     )}
                   </div>
                 ))}
@@ -629,8 +863,17 @@ function Viewsection() {
       )}
 
       {qrCard && (
-        <div className="card-modal-overlay" onClick={() => !qrDownloading && setQrCard(null)}>
-          <div className="card-modal qr-modal" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="card-modal-overlay"
+          onClick={() => !qrDownloading && setQrCard(null)}
+        >
+          <div
+            className="card-modal qr-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="card-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
             <ModalHeader
               title="Generate QR Code"
               label="CARDVISTA QR"
@@ -640,6 +883,7 @@ function Viewsection() {
             <div className="qr-modal-content">
               <div className="qr-card-info">
                 <FaIdCard />
+
                 <div>
                   <h3>{qrCard.name || "Digital Card"}</h3>
                   <p>{qrCard.designation || "CardVista Digital Visiting Card"}</p>
@@ -661,6 +905,7 @@ function Viewsection() {
 
               <div className="modal-actions">
                 <button
+                  type="button"
                   className="secondary-button"
                   onClick={() => setQrCard(null)}
                   disabled={qrDownloading}
@@ -669,6 +914,7 @@ function Viewsection() {
                 </button>
 
                 <button
+                  type="button"
                   className="primary-button"
                   onClick={downloadQr}
                   disabled={qrDownloading}
@@ -682,21 +928,6 @@ function Viewsection() {
         </div>
       )}
     </section>
-  );
-}
-
-function ModalHeader({ title, label = "DIGITAL CARD", onClose }) {
-  return (
-    <div className="card-modal-header">
-      <div>
-        <span className="section-label">{label}</span>
-        <h2>{title}</h2>
-      </div>
-
-      <button className="modal-close-button" onClick={onClose}>
-        <FaTimes />
-      </button>
-    </div>
   );
 }
 
