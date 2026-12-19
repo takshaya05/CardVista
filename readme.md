@@ -6,7 +6,7 @@ Scan, View, Connect !!
 
 ## Overview
 
-CardVista is an AR-enabled digital visiting card platform that allows users to create, manage, scan, and share digital cards with interactive 3D visualization and immersive card experiences.
+CardVista is a digital visiting card platform that allows users to create, manage, scan, and share digital cards with interactive 3D visualization and immersive card experiences.
 
 ## Features
 
