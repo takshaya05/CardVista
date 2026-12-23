@@ -12,6 +12,17 @@ import Scansection from "./pages/Scansection";
 import Uploadsection from "./pages/Uploadsection";
 import Viewsection from "./pages/Viewsection";
 
+import "./styles/index.css";
+import "./styles/header.css";
+import "./styles/home.css";
+import "./styles/about.css";
+import "./styles/footer.css";
+import "./styles/dashboard.css";
+import "./styles/viewsection.css";
+import "./styles/uploadsection.css";
+import "./styles/scansection.css";
+import "./styles/arsimulation.css";
+
 function App() {
   return (
     <BrowserRouter>
