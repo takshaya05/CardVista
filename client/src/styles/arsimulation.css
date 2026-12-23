@@ -998,10 +998,18 @@
   }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1024px) {
+  .ar-section {
+    padding: 22px 4% 60px;
+  }
+
   .ar-workspace {
-    grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.9fr);
+    grid-template-columns: 1fr;
     gap: 17px;
+  }
+
+  .ar-customize-column {
+    display: flex;
   }
 
   .ar-panel {
@@ -1009,11 +1017,12 @@
   }
 
   .ar-viewer {
-    height: 430px;
+    height: 460px;
   }
 
   .ar-viewer-controls {
-    gap: 7px;
+    display: flex;
+    gap: 9px;
   }
 
   .ar-viewer-controls button {
@@ -1021,38 +1030,37 @@
     padding: 0 8px;
     font-size: 10px;
   }
-}
-
-@media (max-width: 850px) {
-  .ar-workspace {
-    grid-template-columns: 1fr;
-  }
-
-  .ar-customize-column {
-    display: flex;
-  }
 
   .ar-settings-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
   }
 
-  .ar-viewer {
-    height: 460px;
+  .ar-action-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 700px) {
   .ar-section {
-    padding: 22px 16px;
+    padding: 19px 12px 40px;
   }
 
   .ar-topbar {
+    gap: 8px;
     margin-bottom: 28px;
   }
 
+  .ar-back-button {
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
   .ar-brand-status {
+    gap: 5px;
     font-size: 7px;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
   }
 
   .ar-page-heading {
@@ -1060,104 +1068,61 @@
   }
 
   .ar-page-heading h1 {
-    font-size: 32px;
+    font-size: 30px;
   }
 
   .ar-page-heading p {
     font-size: 11px;
   }
 
+  .ar-alert,
+  .ar-notice {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+
+  .ar-alert button {
+    width: 100%;
+  }
+
   .ar-panel {
-    padding: 16px;
+    padding: 15px;
     border-radius: 13px;
+  }
+
+  .ar-panel-heading {
+    gap: 10px;
+    margin-bottom: 16px;
   }
 
   .ar-panel-heading h2 {
     font-size: 18px;
   }
 
-  .ar-viewer {
-    height: 390px;
+  .ar-panel-kicker {
+    font-size: 8px;
   }
 
-  .ar-viewer-controls {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .ar-heading-icon {
+    font-size: 20px;
   }
 
-  .ar-viewer-controls button {
-    min-width: 0;
-    min-height: 42px;
-    padding: 0 5px;
-    font-size: 9px;
-  }
-
-  .ar-action-buttons {
-    grid-template-columns: 1fr;
-  }
-
-  .ar-settings-grid {
-    gap: 14px 10px;
-  }
-
-  .ar-fullscreen {
-    padding: 12px;
-  }
-
-  .ar-camera-controls {
-    align-items: center;
-    flex-direction: row;
-    gap: 12px;
-  }
-
-  .ar-camera-button {
-    width: auto;
-  }
-
-  .ar-contact-links {
-    gap: 8px;
-  }
-
-  .ar-contact-links a {
-    width: 35px;
-    height: 35px;
-  }
-}
-
-@media (max-width: 480px) {
-  .ar-section {
-    padding: 19px 12px;
-  }
-
-  .ar-topbar {
-    margin-bottom: 28px;
-  }
-
-  .ar-page-heading h1 {
-    font-size: 30px;
-  }
-
-  .ar-panel {
-    padding: 15px;
+  .ar-live-indicator {
+    padding: 6px 8px;
+    font-size: 8px;
   }
 
   .ar-viewer {
     height: 350px;
   }
 
-  .ar-viewer-controls {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .ar-camera-button {
-    width: 100%;
-  }
-
   .ar-viewer-top-label,
   .ar-viewer-bottom-label {
-    right: 12px;
-    left: 12px;
-    font-size: 8px;
+    right: 10px;
+    left: 10px;
+    gap: 6px;
+    font-size: 7px;
     letter-spacing: 0.7px;
   }
 
@@ -1165,38 +1130,23 @@
     width: 260px;
     height: 180px;
   }
-}
 
-@media (max-width: 380px) {
-  .ar-back-button {
-    padding: 8px 10px;
-  }
-
-  .ar-brand-status {
-    font-size: 6px;
-  }
-
-  .ar-viewer {
-    height: 320px;
-  }
-
-  .ar-settings-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .ar-setting-full {
-    grid-column: auto;
-  }
-
-  .ar-viewer-controls {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .ar-fullscreen-button {
+    top: 48px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
   }
 
   .ar-camera-controls {
+    align-items: center;
+    flex-wrap: wrap;
     gap: 9px;
   }
 
   .ar-camera-button {
+    width: 100%;
+    min-height: 40px;
     padding: 0 11px;
     font-size: 10px;
   }
@@ -1211,11 +1161,61 @@
     font-size: 13px;
   }
 
-  .ar-viewer-top-label,
-  .ar-viewer-bottom-label {
-    right: 10px;
-    left: 10px;
-    font-size: 7px;
+  .ar-viewer-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ar-viewer-controls button {
+    min-width: 0;
+    min-height: 40px;
+    padding: 0 5px;
+    font-size: 9px;
+  }
+
+  .ar-action-buttons {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .ar-action-buttons button {
+    min-height: 40px;
+  }
+
+  .ar-card-selector {
+    margin-bottom: 18px;
+    padding: 12px;
+  }
+
+  .ar-settings-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ar-setting-full {
+    grid-column: auto;
+  }
+
+  .ar-thickness-setting {
+    padding: 12px;
+  }
+
+  .ar-settings-footer {
+    margin-top: 19px;
+    padding-top: 15px;
+  }
+
+  .ar-fullscreen {
+    padding: 12px;
+  }
+
+  .ar-viewer:fullscreen {
+    height: 100vh;
+  }
+
+  .ar-viewer:fullscreen .ar-camera-video {
+    object-fit: contain;
   }
 }
 

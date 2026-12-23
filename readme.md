@@ -21,7 +21,7 @@ CardVista is a digital visiting card platform that allows users to create, manag
 - **React.js:** Build the interactive user interface.
 - **Node.js & Express.js:** Run the backend server and develop APIs and request handling.
 - **MongoDB:** Store user accounts, digital cards, and AR preferences.
-- **Vite & Render:** Build, optimize, deploy, and host the application.
+- **Vite, Vercel & Render:** Build, optimize, deploy, and host the application.
 - **Three.js:** Create interactive 3D digital card visualizations and immersive scenes.
 
 ## How to Use

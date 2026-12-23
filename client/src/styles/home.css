@@ -1,10 +1,10 @@
 .home {
-  min-height: calc(100vh - 92px);
+  min-height: auto;
   position: relative;
   overflow: hidden;
   display: flex;
   align-items: flex-start;
-  padding: 50px 0;
+  padding: 20px 0 80px;
 }
 
 .home::before,
@@ -68,7 +68,7 @@
 
 .home-container {
   width: min(var(--max-width), calc(100% - 40px));
-  margin: -10px auto 0;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
@@ -84,7 +84,7 @@
 }
 
 .home-visual {
-  min-height: 370px;
+  min-height: 320px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -105,40 +105,9 @@
   animation: cardVistaEnterRight 0.7s ease-out both;
 }
 
-.home-content h1 {
-  animation: floatingHeading 5s ease-in-out infinite;
-}
-
+.home-content h1,
 .home-content h2 {
   animation: floatingHeading 5s ease-in-out infinite;
-}
-
-@keyframes floatingHeading {
-  0%, 100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-11px);
-  }
-}
-
-@keyframes cardVistaEnterLeft {
-  from {
-    transform: translateX(-180px);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes cardVistaEnterRight {
-  from {
-    transform: translateX(180px);
-  }
-  to {
-    transform: translateX(0);
-  }
 }
 
 .home-content h1 {
@@ -387,6 +356,33 @@
   animation: floatingTag 6s ease-in-out infinite reverse;
 }
 
+@keyframes floatingHeading {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-11px);
+  }
+}
+
+@keyframes cardVistaEnterLeft {
+  from {
+    transform: translateX(-180px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes cardVistaEnterRight {
+  from {
+    transform: translateX(180px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 @keyframes floatingLogo {
   0%, 100% {
     transform: translateY(0) scale(1);
@@ -424,6 +420,10 @@
 }
 
 @media (max-width: 950px) {
+  .home {
+    padding-bottom: 70px;
+  }
+
   .home-container {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -435,12 +435,10 @@
     margin: 0 auto;
   }
 
-  .home-description {
-    margin-inline: auto;
-  }
-
+  .home-description,
   .home-features {
-    margin-inline: auto;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .home-actions {
@@ -464,12 +462,11 @@
 
 @media (max-width: 700px) {
   .home {
-    min-height: auto;
-    padding: 10px 0 15px;
+    padding: 10px 0 50px;
   }
 
   .home-container {
-    width: min(calc(100% - 28px), var(--max-width));
+    width: min(var(--max-width), calc(100% - 28px));
   }
 
   .home-content h1 {
@@ -537,53 +534,5 @@
   .floating-tag {
     padding: 9px 12px;
     font-size: 9px;
-  }
-}
-
-@media (max-width: 420px) {
-  .home-content h1 {
-    font-size: 48px;
-  }
-
-  .home-content h2 {
-    font-size: 18px;
-  }
-
-  .home-content .primary-button,
-  .home-content .secondary-button {
-    min-width: 125px;
-    padding: 13px 16px;
-    font-size: 12px;
-  }
-
-  .home-actions {
-    gap: 10px;
-  }
-
-  .home-visual {
-    min-height: 310px;
-  }
-
-  .home-logo-card {
-    width: 245px;
-  }
-
-  .hero-logo {
-    max-width: 210px;
-  }
-
-  .orbit-one {
-    width: 285px;
-    height: 285px;
-  }
-
-  .orbit-two {
-    width: 340px;
-    height: 340px;
-  }
-
-  .orbit-three {
-    width: 250px;
-    height: 250px;
   }
 }

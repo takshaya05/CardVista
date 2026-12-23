@@ -27,7 +27,7 @@ const techStack = [
   },
   {
     icon: Workflow,
-    name: "Vite & Render",
+    name: "Vite, Vercel & Render",
     description: "Builds and deploys the application."
   }
 ];
