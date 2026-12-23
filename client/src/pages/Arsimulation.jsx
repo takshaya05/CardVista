@@ -39,6 +39,7 @@ import {
   FaInstagram,
   FaCamera
 } from "react-icons/fa";
+import WebARExperience from "../components/ar/WebARExperience";
 
 const apiUrl = (
   import.meta.env.VITE_API_URL ||
@@ -1408,30 +1409,21 @@ function Arsimulation() {
                 </div>
 
                 <div className="ar-canvas">
-                  <Canvas
-                    shadows
-                    camera={{ position: [0, 0, 6.4], fov: 40 }}
-                    dpr={[1, 1.5]}
-                    gl={{
-                      antialias: true,
-                      alpha: true,
-                      powerPreference: "high-performance"
-                    }}
-                  >
-                    <Suspense fallback={null}>
-                      <Scene
-                        card={previewCard}
-                        theme={selectedTheme}
-                        layout={layout}
-                        finish={finish}
-                        autoRotate={autoRotate}
-                        flipped={flipped}
-                        scale={scale}
-                        environment={environment}
-                        thickness={thickness}
-                      />
-                    </Suspense>
-                  </Canvas>
+                <WebARExperience>
+                  <Suspense fallback={null}>
+                    <Scene
+                      card={previewCard}
+                      theme={selectedTheme}
+                      layout={layout}
+                      finish={finish}
+                      autoRotate={autoRotate}
+                      flipped={flipped}
+                      scale={scale}
+                      environment={environment}
+                      thickness={thickness}
+                    />
+                  </Suspense>
+                </WebARExperience>
                 </div>
 
                 {loading && (
